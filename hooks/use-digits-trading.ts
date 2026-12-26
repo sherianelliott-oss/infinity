@@ -29,6 +29,8 @@ interface UseDigitsTradingReturn {
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
   lastDigit: number | null;
+  /** Raw price history for the active symbol — used by the charts dashboard. */
+  prices: number[];
   digitStats: DigitStats;
   tradeType: TradeType;
   setTradeType: (type: TradeType) => void;
@@ -169,6 +171,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     selectSymbol,
     currentTick,
     lastDigit,
+    prices,
     digitStats,
     tradeType,
     setTradeType,
