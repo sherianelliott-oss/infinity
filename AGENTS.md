@@ -23,6 +23,22 @@
   state settles. Signed-in UI (header balance / session P/L pill, positions table) needs a
   real Deriv login to view.
 
+## Routes & features
+
+- `/` Dashboard (digit trading + risk controls), `/bulk-trader` (automated batch
+  trading), `/reports` (positions), `/account-management`, `/transfer`, `/admin`
+  (connection + session/risk overview). Account navigation lives in
+  `components/custom/app-nav.tsx` and is rendered under the header by `Header`.
+- Risk/strategy controls: `hooks/use-digits-trading.ts` + `lib/risk.ts`
+  (Martingale / Stake Bare multiplier for Matches/Differs, 7x recovery cap,
+  Take Profit / Stop Loss guard, session P/L from today's closed digit contracts
+  minus a reset baseline). Bulk Trader: `hooks/use-bulk-trader.ts`.
+- The Deriv options WS (`api.derivws.com/trading/v1/options/ws`) does **not**
+  support `transfer_between_accounts` (returns `UnknownMethod`), so `/transfer`
+  links out to Deriv's own transfer page instead of calling the API.
+- Deriv public WS is reachable from the sandbox (live ticks, symbols, proposals).
+  OAuth login needs a real Deriv account and cannot be completed automatically.
+
 ## Look / theming notes
 
 - The UI uses the Infinity AI dark palette by default (`ThemeProvider defaultTheme="dark"`

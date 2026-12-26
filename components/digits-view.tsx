@@ -30,6 +30,7 @@ import type {
   BuyResult,
 } from '@deriv/core';
 import type { ContractMode, TradeType, DigitStats } from '../lib/types';
+import type { StakeMode } from '../lib/risk';
 import { ALL_CONTROL_KEYS } from '../lib/app-config';
 import type { ControlKey, DigitsAppConfig } from '../lib/app-config';
 
@@ -108,6 +109,21 @@ export interface DigitsViewProps {
   buyResult: BuyResult | null;
   buyError: string | null;
   clearBuyResult: () => void;
+  // Risk / strategy controls
+  stakeMode: StakeMode;
+  setStakeMode: (mode: StakeMode) => void;
+  martingaleMultiplier: number;
+  setMartingaleMultiplier: (value: number) => void;
+  stakeBareMultiplier: number;
+  setStakeBareMultiplier: (value: number) => void;
+  takeProfit: string;
+  setTakeProfit: (value: string) => void;
+  stopLoss: string;
+  setStopLoss: (value: string) => void;
+  effectiveStake: number;
+  sessionPnl: number;
+  riskBlocked: boolean;
+  resetSessionPnl: () => void;
   // Branding (used by preview route; no-op in the real app)
   logoSrc?: string;
   appName?: string;
@@ -169,6 +185,20 @@ export function DigitsView({
   buyResult,
   buyError,
   clearBuyResult,
+  stakeMode,
+  setStakeMode,
+  martingaleMultiplier,
+  setMartingaleMultiplier,
+  stakeBareMultiplier,
+  setStakeBareMultiplier,
+  takeProfit,
+  setTakeProfit,
+  stopLoss,
+  setStopLoss,
+  effectiveStake,
+  sessionPnl,
+  riskBlocked,
+  resetSessionPnl,
   logoSrc,
   appName,
   showAppName,
@@ -499,6 +529,20 @@ export function DigitsView({
                         onClearBuyResult={clearBuyResult}
                         isAuthenticated={authState === 'authenticated'}
                         isMobile
+                        stakeMode={stakeMode}
+                        onStakeModeChange={setStakeMode}
+                        martingaleMultiplier={martingaleMultiplier}
+                        onMartingaleMultiplierChange={setMartingaleMultiplier}
+                        stakeBareMultiplier={stakeBareMultiplier}
+                        onStakeBareMultiplierChange={setStakeBareMultiplier}
+                        takeProfit={takeProfit}
+                        onTakeProfitChange={setTakeProfit}
+                        stopLoss={stopLoss}
+                        onStopLossChange={setStopLoss}
+                        effectiveStake={effectiveStake}
+                        sessionPnl={sessionPnl}
+                        riskBlocked={riskBlocked}
+                        onResetSessionPnl={resetSessionPnl}
                       />
                     </div>
                   </div>
@@ -582,6 +626,20 @@ export function DigitsView({
                     buyError={buyError}
                     onClearBuyResult={clearBuyResult}
                     isAuthenticated={authState === 'authenticated'}
+                    stakeMode={stakeMode}
+                    onStakeModeChange={setStakeMode}
+                    martingaleMultiplier={martingaleMultiplier}
+                    onMartingaleMultiplierChange={setMartingaleMultiplier}
+                    stakeBareMultiplier={stakeBareMultiplier}
+                    onStakeBareMultiplierChange={setStakeBareMultiplier}
+                    takeProfit={takeProfit}
+                    onTakeProfitChange={setTakeProfit}
+                    stopLoss={stopLoss}
+                    onStopLossChange={setStopLoss}
+                    effectiveStake={effectiveStake}
+                    sessionPnl={sessionPnl}
+                    riskBlocked={riskBlocked}
+                    onResetSessionPnl={resetSessionPnl}
                   />
                 </CardContent>
               </Card>

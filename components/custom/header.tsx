@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { LANGUAGE_LOCALES } from '@/lib/i18n';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { LanguageSwitcher } from '@/components/custom/language-switcher';
+import { AppNav } from '@/components/custom/app-nav';
 import type { AuthState, DerivAccount } from '@deriv/core';
 
 interface HeaderProps {
@@ -315,7 +316,8 @@ export function Header({
   }, [mobileMenuOpen]);
 
   const headerBar = (
-      <header ref={headerRef} className="sticky top-0 z-50 flex items-center justify-between border-b border-border/70 bg-background/70 px-4 py-3 backdrop-blur-xl">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/70 bg-background/70 backdrop-blur-xl">
+      <div className="flex items-center justify-between px-4 py-3">
       <div className="flex items-center gap-3 shrink-0">
         {!logoSrc || logoError ? (
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-sm font-extrabold text-slate-950 shadow-[0_6px_20px_-6px_rgb(34_211_238/0.7)]">
@@ -427,6 +429,8 @@ export function Header({
           </Button>
         </DialogPrimitive.Trigger>
       </div>
+      </div>
+      <AppNav />
       </header>
   );
 
