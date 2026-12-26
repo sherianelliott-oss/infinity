@@ -1,0 +1,32 @@
+services:
+  web:
+    image: node:22
+    working_dir: /app
+    command: ["sh", "-ec", "npm install --no-audit --no-fund && exec npm run dev -- --hostname 0.0.0.0 --port 3000"]
+    environment:
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+    # .env.production only carries NEXT_PUBLIC_* values, which `next dev` does not
+    # load on its own; platform secrets come last so they always win.
+    env_file:
+      - ./.env.production
+      - /run/base44/app.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  node_modules:
