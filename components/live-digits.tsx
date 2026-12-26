@@ -7,7 +7,9 @@
  * (/edit) so the editor preview is fully live.
  */
 
+import { useEffect, useRef } from 'react';
 import { useDigitsTrading } from '../hooks/use-digits-trading';
+import { getActiveStrategy } from '../lib/strategies';
 import { useDerivWSContext } from '@/components/custom/deriv-ws-provider';
 import { useLogoSrc } from '@/components/custom/logo-src-provider';
 import { DigitsView } from './digits-view';
@@ -47,6 +49,22 @@ export function LiveDigits({
     isAuthenticated: !!auth.wsUrl,
     onAuthWSFailed: logout,
   });
+
+  // A strategy applied on the Strategy Matrix loads its contract and prediction
+  // into the dashboard controls when the user lands here. Runs once per mount,
+  // after hydration, so the server-rendered defaults are untouched.
+  const appliedRef = useRef(false);
+  useEffect(() => {
+    if (editMode || appliedRef.current) return;
+    appliedRef.current = true;
+    const applied = getActiveStrategy();
+    if (!applied) return;
+    trading.setTradeType(applied.tradeType);
+    trading.setContractMode(applied.contractMode);
+    if (applied.contractMode !== 'DIGITEVEN' && applied.contractMode !== 'DIGITODD') {
+      trading.setSelectedDigit(applied.digit);
+    }
+  }, [editMode, trading]);
 
   return (
     <DigitsView

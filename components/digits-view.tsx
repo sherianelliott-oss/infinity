@@ -7,6 +7,7 @@ import { Localize } from '@deriv-com/translations';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Footer, FooterBar } from '@/components/custom/footer';
 import { Header } from '@/components/custom/header';
+import { AppNav } from '@/components/custom/app-nav';
 import { LoginPromptDialog } from '@/components/custom/login-prompt-dialog';
 import { PinnedBuyBar } from '@/components/custom/pinned-buy-bar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -348,7 +349,12 @@ export function DigitsView({
           </div>
         </div>
       ) : (
-        headerEl
+        <>
+          {headerEl}
+          {/* Console navigation to Account, Strategies, Journal and Lab. Not
+              sticky: the header above it already owns the sticky slot. */}
+          <AppNav sticky={false} />
+        </>
       )}
 
       {appConfig ? (
