@@ -41,7 +41,7 @@ export function ClosedPositionCard({
   const duration = pos.sell_time - pos.purchase_time;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+    <div className="infinity-card space-y-3 rounded-2xl border border-border/70 bg-card/80 p-4">
       {/* Row 1: Symbol + Direction */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    --radius: 0.5rem;
-    
-    /* Light mode colors from Figma tokens */
-    --primary: 59 156 216;
-    --accent: 246 247 248;
-    --background: 255 255 255;
-    --border: 229 229 229;
-    --card: 255 255 255;
-    --card-foreground: 10 10 10;
-    --destructive: 230 25 14 / 0.7200000286102295;
-    --destructive-foreground: 254 252 252;
-    --accent-foreground: 17 20 27;
-    --foreground: 10 10 10;
-    --input: 0 0 0 / 0.07999999821186066;
-    --muted: 245 245 245;
-    --popover: 255 255 255;
-    --popover-foreground: 10 10 10;
+    --radius: 0.75rem;
+
+    /* Infinity AI light palette */
+    --primary: 8 145 178;
     --primary-foreground: 255 255 255;
-    --ring: 163 163 163;
-    --secondary: 255 255 255;
-    --secondary-foreground: 0 0 0;
-    --muted-foreground: 115 115 115;
-    --chart-1: 234 88 12;
-    --chart-2: 13 148 136;
-    --chart-3: 22 78 99;
-    --chart-4: 251 191 36;
-    --chart-5: 245 158 11;
-    --buy-background: 0 195 144;
+    --accent: 232 240 250;
+    --accent-foreground: 15 23 42;
+    --background: 244 247 252;
+    --border: 203 213 225;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --destructive: 225 29 72;
+    --destructive-foreground: 255 255 255;
+    --foreground: 15 23 42;
+    --input: 148 163 184;
+    --muted: 238 243 250;
+    --muted-foreground: 100 116 139;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+    --ring: 8 145 178;
+    --secondary: 241 245 249;
+    --secondary-foreground: 15 23 42;
+    --chart-1: 8 145 178;
+    --chart-2: 79 70 229;
+    --chart-3: 5 150 105;
+    --chart-4: 217 119 6;
+    --chart-5: 225 29 72;
+    --buy-background: 5 150 105;
     --buy-foreground: 255 255 255;
-    --sell-background: 222 0 64;
+    --sell-background: 225 29 72;
     --sell-foreground: 255 255 255;
     --button-black: 0 0 0;
     --button-black-foreground: 255 255 255;
@@ -48,51 +48,57 @@
     --alpha-70: 255 255 255 / 0.30000001192092896;
     --alpha-80: 255 255 255 / 0.20000000298023224;
     --alpha-90: 255 255 255 / 0.10000000149011612;
-    --ring-offset: 255 255 255;
+    --ring-offset: 244 247 252;
     --alpha-5: 255 255 255 / 0.949999988079071;
-    --outline: 163 163 163 / 0.5;
+    --outline: 148 163 184 / 0.5;
     --dark:input: 255 255 255 / 0;
-    --destructive-20: 220 38 38 / 0.20000000298023224;
-    --destructive-40: 220 38 38 / 0.4000000059604645;
-    --outline-10: 163 163 163 / 0.10000000149011612;
-    --blue-500: 59 130 246;
-    --buy-20: 0 195 144 / 0.20000000298023224;
-    --sell-20: 222 0 64 / 0.20000000298023224;
-    --section-message: 147 197 253 / 0.1599999964237213;
-    --border-focus: 0 0 0;
-    --border-focus-destructive: 196 0 0;
+    --destructive-20: 225 29 72 / 0.2;
+    --destructive-40: 225 29 72 / 0.4;
+    --outline-10: 148 163 184 / 0.1;
+    --blue-500: 2 132 199;
+    --buy-20: 5 150 105 / 0.2;
+    --sell-20: 225 29 72 / 0.2;
+    --section-message: 8 145 178 / 0.12;
+    --border-focus: 8 145 178;
+    --border-focus-destructive: 225 29 72;
     --button-blackwhite: 0 0 0;
     --button-blackwhite-foreground: 255 255 255;
     --checkmark-foreground: 255 255 255;
-    --checkmark: 10 10 10;
+    --checkmark: 8 145 178;
   }
 
   .dark {
-    /* Dark mode colors from Figma tokens */
-    --primary: 59 156 216;
-    --accent-foreground: 246 247 248;
-    --background: 24 28 37;
-    --border: 255 255 255 / 0.10000000149011612;
-    --card: 23 23 23;
-    --accent: 17 20 27;
-    --card-foreground: 255 255 255;
-    --destructive: 230 25 14 / 0.7200000286102295;
-    --destructive-foreground: 254 252 252;
-    --foreground: 255 255 255;
-    --input: 255 255 255 / 0.07999999821186066;
-    --muted: 38 38 38;
-    --popover: 38 38 38;
-    --popover-foreground: 255 255 255;
-    --primary-foreground: 255 255 255;
-    --ring: 115 115 115;
-    --secondary: 0 0 0;
-    --secondary-foreground: 255 255 255;
-    --muted-foreground: 163 163 163;
-    --chart-1: 29 78 216;
-    --chart-2: 0 195 144;
-    --chart-3: 245 158 11;
-    --chart-4: 168 85 247;
-    --chart-5: 222 0 64;
+    color-scheme: dark;
+
+    /* Infinity AI dark palette — deep space navy + electric cyan */
+    --primary: 34 211 238;
+    --primary-foreground: 4 12 24;
+    --accent: 16 27 50;
+    --accent-foreground: 226 236 255;
+    --background: 6 10 22;
+    --border: 32 48 80;
+    --card: 13 20 38;
+    --card-foreground: 232 238 252;
+    --destructive: 244 63 94;
+    --destructive-foreground: 255 255 255;
+    --foreground: 232 238 252;
+    --input: 71 85 115;
+    --muted: 17 26 46;
+    --muted-foreground: 138 155 188;
+    --popover: 10 17 33;
+    --popover-foreground: 232 238 252;
+    --ring: 34 211 238;
+    --secondary: 15 25 46;
+    --secondary-foreground: 226 236 255;
+    --chart-1: 34 211 238;
+    --chart-2: 129 140 248;
+    --chart-3: 16 185 129;
+    --chart-4: 251 191 36;
+    --chart-5: 244 63 94;
+    --buy-background: 16 185 129;
+    --buy-foreground: 4 12 24;
+    --sell-background: 244 63 94;
+    --sell-foreground: 255 255 255;
     --button-black: 0 0 0;
     --button-black-foreground: 255 255 255;
     --button-white: 255 255 255;
@@ -106,23 +112,23 @@
     --alpha-70: 0 0 0 / 0.30000001192092896;
     --alpha-80: 0 0 0 / 0.20000000298023224;
     --alpha-90: 0 0 0 / 0.10000000149011612;
-    --ring-offset: 24 28 37;
+    --ring-offset: 6 10 22;
     --alpha-5: 0 0 0 / 0.949999988079071;
-    --outline: 115 115 115 / 0.5;
+    --outline: 148 163 184 / 0.4;
     --dark:input: 0 0 0 / 0.07999999821186066;
-    --destructive-20: 248 113 113 / 0.4000000059604645;
-    --destructive-40: 248 113 113 / 0.6000000238418579;
-    --outline-10: 115 115 115 / 0.20000000298023224;
-    --blue-500: 37 99 235;
-    --buy-20: 0 195 144 / 0.4000000059604645;
-    --sell-20: 222 0 64 / 0.4000000059604645;
-    --section-message: 30 64 175 / 0.8399999737739563;
-    --border-focus: 255 255 255;
-    --border-focus-destructive: 255 77 77;
+    --destructive-20: 244 63 94 / 0.25;
+    --destructive-40: 244 63 94 / 0.45;
+    --outline-10: 148 163 184 / 0.15;
+    --blue-500: 34 211 238;
+    --buy-20: 16 185 129 / 0.2;
+    --sell-20: 244 63 94 / 0.2;
+    --section-message: 34 211 238 / 0.12;
+    --border-focus: 34 211 238;
+    --border-focus-destructive: 244 63 94;
     --button-blackwhite: 255 255 255;
     --button-blackwhite-foreground: 0 0 0;
-    --checkmark-foreground: 24 28 37;
-    --checkmark: 255 255 255;
+    --checkmark-foreground: 6 10 22;
+    --checkmark: 34 211 238;
   }
 }
 

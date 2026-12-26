@@ -89,7 +89,7 @@ export function PositionsTable({
       {/* Header */}
       <div className="grid grid-cols-3 items-center mb-3">
         <div />
-        <h2 className="text-sm font-semibold text-center">
+        <h2 className="text-center text-sm font-semibold uppercase tracking-widest text-muted-foreground">
           <Localize i18n_default_text="Report" />
         </h2>
         <Select value={filter} onValueChange={(value) => setFilter(value as PositionFilter)}>
@@ -111,7 +111,7 @@ export function PositionsTable({
       </div>
 
       {/* Desktop: table */}
-      <div className="hidden lg:block rounded-lg border border-border overflow-hidden">
+      <div className="infinity-card hidden overflow-hidden rounded-2xl border border-border/70 bg-card/80 lg:block">
         <Table>
           <TableHeader>
             <TableRow>

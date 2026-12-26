@@ -31,15 +31,18 @@ export function CurrentTickDisplay({
 
   return (
     <div className="text-center py-2 sm:py-4">
-      <div className="text-xl sm:text-3xl font-mono font-bold tracking-wide">
+      <div className="font-mono text-3xl font-bold tracking-tight tabular-nums sm:text-5xl">
         <span className="text-foreground">{priceWithoutLast}</span>
-        <span className="text-primary text-2xl sm:text-4xl">{lastDigitStr}</span>
+        <span className="text-primary drop-shadow-[0_0_14px_rgb(34_211_238/0.55)]">
+          {lastDigitStr}
+        </span>
       </div>
-      <div className="mt-1 sm:mt-2 inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground">
+      <div className="mt-2 inline-flex items-center gap-2 text-[11px] sm:text-xs text-muted-foreground">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 infinity-pulse" aria-hidden />
         <span>
           <Localize i18n_default_text="Last Digit:" />
         </span>
-        <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground shadow-[0_0_18px_rgb(34_211_238/0.45)]">
           {lastDigit}
         </span>
       </div>

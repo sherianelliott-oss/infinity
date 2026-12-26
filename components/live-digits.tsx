@@ -7,6 +7,7 @@
  * (/edit) so the editor preview is fully live.
  */
 
+import { useMemo } from 'react';
 import { useDigitsTrading } from '../hooks/use-digits-trading';
 import { useDerivWSContext } from '@/components/custom/deriv-ws-provider';
 import { useLogoSrc } from '@/components/custom/logo-src-provider';
@@ -48,6 +49,17 @@ export function LiveDigits({
     onAuthWSFailed: logout,
   });
 
+  // Realized P/L for today from closed positions — shown in the header pill.
+  const sessionProfit = useMemo(() => {
+    if (!auth.wsUrl) return null;
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const startSec = Math.floor(startOfDay.getTime() / 1000);
+    return trading.closedPositions
+      .filter((p) => p.sell_time >= startSec)
+      .reduce((sum, p) => sum + (p.sell_price - p.buy_price), 0);
+  }, [auth.wsUrl, trading.closedPositions]);
+
   return (
     <DigitsView
       authState={authState}
@@ -67,6 +79,8 @@ export function LiveDigits({
       activeSymbol={trading.activeSymbol}
       selectSymbol={trading.selectSymbol}
       currentTick={trading.currentTick}
+      prices={trading.prices}
+      sessionProfit={sessionProfit}
       lastDigit={trading.lastDigit}
       digitStats={trading.digitStats}
       pipSize={trading.pipSize}
@@ -88,6 +102,20 @@ export function LiveDigits({
       buyResult={trading.buyResult}
       buyError={trading.buyError}
       clearBuyResult={trading.clearBuyResult}
+      stakeMode={trading.stakeMode}
+      setStakeMode={trading.setStakeMode}
+      martingaleMultiplier={trading.martingaleMultiplier}
+      setMartingaleMultiplier={trading.setMartingaleMultiplier}
+      stakeBareMultiplier={trading.stakeBareMultiplier}
+      setStakeBareMultiplier={trading.setStakeBareMultiplier}
+      takeProfit={trading.takeProfit}
+      setTakeProfit={trading.setTakeProfit}
+      stopLoss={trading.stopLoss}
+      setStopLoss={trading.setStopLoss}
+      effectiveStake={trading.effectiveStake}
+      sessionPnl={trading.sessionPnl}
+      riskBlocked={trading.riskBlocked}
+      resetSessionPnl={trading.resetSessionPnl}
       appConfig={appConfig}
       editMode={editMode}
       onSelect={onSelect}

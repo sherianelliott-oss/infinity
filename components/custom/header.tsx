@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { LANGUAGE_LOCALES } from '@/lib/i18n';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { LanguageSwitcher } from '@/components/custom/language-switcher';
+import { AppNav } from '@/components/custom/app-nav';
 import type { AuthState, DerivAccount } from '@deriv/core';
 
 interface HeaderProps {
@@ -37,6 +38,8 @@ interface HeaderProps {
   showAppName?: boolean;
   /** Optional controls rendered to the left of the login/logout button (e.g. a theme toggle). */
   actions?: React.ReactNode;
+  /** Realized P/L for the current day from closed positions (null when signed out). */
+  sessionProfit?: number | null;
 }
 
 function formatBalance(balance: string, locale: string): string {
@@ -50,8 +53,8 @@ function AccountLabel({ type }: { type: 'demo' | 'real' }) {
   return (
     <span
       className={cn(
-        'text-sm font-medium whitespace-nowrap truncate',
-        type === 'demo' ? 'text-orange-500' : 'text-emerald-600'
+        'text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap truncate',
+        type === 'demo' ? 'text-amber-500' : 'text-emerald-500'
       )}
     >
       {type === 'demo' ? (
@@ -88,7 +91,7 @@ function AuthButtons({
 }) {
   if (isAuthenticated) {
     return (
-      <Button variant="outline" size="sm" className="shrink-0" onClick={onLogout}>
+      <Button variant="outline" size="sm" className="shrink-0 border-border/70 bg-card/60" onClick={onLogout}>
         <Localize i18n_default_text="Log out" />
       </Button>
     );
@@ -96,7 +99,13 @@ function AuthButtons({
 
   return (
     <div className="flex items-center gap-2">
-      <Button variant="outline" size="sm" onClick={onLogin} disabled={isAuthenticating}>
+      <Button
+        variant="outline"
+        size="sm"
+        className="border-border/70 bg-card/60"
+        onClick={onLogin}
+        disabled={isAuthenticating}
+      >
         {isAuthenticating ? (
           <Localize i18n_default_text="Logging in..." />
         ) : (
@@ -104,7 +113,12 @@ function AuthButtons({
         )}
       </Button>
       {onSignUp && (
-        <Button size="sm" onClick={onSignUp} disabled={isAuthenticating}>
+        <Button
+          size="sm"
+          className="bg-gradient-to-r from-cyan-400 to-indigo-500 font-semibold text-slate-950 shadow-[0_4px_20px_-6px_rgb(34_211_238/0.6)] hover:brightness-110"
+          onClick={onSignUp}
+          disabled={isAuthenticating}
+        >
           <Localize i18n_default_text="Sign up" />
         </Button>
       )}
@@ -229,7 +243,7 @@ function MobileAuthButtons({
     <>
       <Button
         variant="outline"
-        className={cn(className, 'bg-transparent hover:bg-transparent')}
+        className={cn(className, 'border-border/70 bg-card/60')}
         onClick={onLogin}
         disabled={isAuthenticating}
       >
@@ -240,7 +254,14 @@ function MobileAuthButtons({
         )}
       </Button>
       {onSignUp && (
-        <Button className={className} onClick={onSignUp} disabled={isAuthenticating}>
+        <Button
+          className={cn(
+            className,
+            'bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 hover:brightness-110'
+          )}
+          onClick={onSignUp}
+          disabled={isAuthenticating}
+        >
           <Localize i18n_default_text="Sign up" />
         </Button>
       )}
@@ -260,6 +281,7 @@ export function Header({
   appName,
   showAppName,
   actions,
+  sessionProfit,
 }: HeaderProps) {
   const { currentLang, localize } = useAppTranslations();
   const numberLocale = LANGUAGE_LOCALES[currentLang];
@@ -294,10 +316,11 @@ export function Header({
   }, [mobileMenuOpen]);
 
   const headerBar = (
-      <header ref={headerRef} className="sticky top-0 z-50 flex items-center justify-between px-4 py-3 border-b bg-background/80 backdrop-blur-sm">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/70 bg-background/70 backdrop-blur-xl">
+      <div className="flex items-center justify-between px-4 py-3">
       <div className="flex items-center gap-3 shrink-0">
         {!logoSrc || logoError ? (
-          <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-sm font-extrabold text-slate-950 shadow-[0_6px_20px_-6px_rgb(34_211_238/0.7)]">
             {logoLetter}
           </div>
         ) : (
@@ -310,7 +333,7 @@ export function Header({
           />
         )}
         {shouldShowName && (
-          <h1 className="text-lg font-semibold text-foreground hidden sm:block">
+          <h1 className="hidden bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 bg-clip-text text-lg font-extrabold tracking-tight text-transparent sm:block dark:from-cyan-300 dark:via-sky-300 dark:to-indigo-400">
             {resolvedName}
           </h1>
         )}
@@ -320,13 +343,29 @@ export function Header({
           {actions}
           <LanguageSwitcher />
         </div>
+        {isAuthenticated && sessionProfit != null && (
+          <span
+            className={cn(
+              'hidden items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold tabular-nums sm:inline-flex',
+              sessionProfit >= 0
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+            )}
+          >
+            <span className="text-[10px] font-medium uppercase tracking-wide opacity-80">
+              <Localize i18n_default_text="P/L" />
+            </span>
+            {sessionProfit >= 0 ? '+' : ''}
+            {sessionProfit.toFixed(2)} USD
+          </span>
+        )}
         {isAuthenticated && activeAccount && (
           <Popover open={accountSwitcherOpen} onOpenChange={setAccountSwitcherOpen}>
             <PopoverTrigger asChild>
-              <button className="flex min-w-0 items-center gap-2 rounded-lg border border-border px-3 hover:bg-muted/50 transition-colors">
+              <button className="flex min-w-0 items-center gap-2 rounded-xl border border-border/80 bg-card/70 px-3 py-1.5 transition-colors hover:bg-muted/50">
                 <div className="min-w-0 text-left">
                   <AccountLabel type={activeAccount.account_type} />
-                  <p className="text-base font-bold text-foreground whitespace-nowrap truncate">
+                  <p className="text-base font-bold text-foreground whitespace-nowrap truncate tabular-nums">
                     {formatBalance(activeAccount.balance, numberLocale)} {activeAccount.currency}
                   </p>
                 </div>
@@ -390,6 +429,8 @@ export function Header({
           </Button>
         </DialogPrimitive.Trigger>
       </div>
+      </div>
+      <AppNav />
       </header>
   );
 
