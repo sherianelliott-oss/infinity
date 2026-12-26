@@ -28,6 +28,10 @@
 
 - Shared chrome: `components/custom/app-shell.tsx` and `app-nav.tsx`; neon primitives in
   `components/custom/neon.tsx`. These pages keep their dark look regardless of the app theme.
+- The standard dashboard (`/`, no `appConfig`, not edit mode) is `components/console-dashboard.tsx`
+  — dark neon tick panel, digit ring, Gen AI scans and trade console, fed by the same
+  `useDigitsTrading` state. The no-code `appConfig` and edit-mode paths keep the template layout in
+  `components/digits-view.tsx`. AppNav's signed-out account card calls `auth.login()`.
 - Strategy models live in `lib/strategies.ts` — four built-ins plus user models stored in
   `localStorage` under `infinity:lab-strategies`. "Apply" writes `infinity:active-strategy`, and
   `components/live-digits.tsx` reads it once on dashboard mount to load the contract and digit into
