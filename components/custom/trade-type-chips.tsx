@@ -79,7 +79,7 @@ export function TradeTypeChips<T extends string>({
             <ToggleGroupItem
               key={opt.value}
               value={opt.value}
-              className="h-8 whitespace-nowrap rounded-full border border-input bg-background px-3 text-xs font-medium data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background hover:bg-muted sm:h-10 sm:px-4 sm:text-sm"
+              className="h-9 whitespace-nowrap rounded-full border border-border/70 bg-card/60 px-4 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[state=on]:border-transparent data-[state=on]:bg-gradient-to-r data-[state=on]:from-cyan-400 data-[state=on]:to-indigo-500 data-[state=on]:text-slate-950 data-[state=on]:shadow-[0_4px_20px_-6px_rgb(34_211_238/0.6)] sm:h-10 sm:text-sm"
             >
               {opt.label}
             </ToggleGroupItem>

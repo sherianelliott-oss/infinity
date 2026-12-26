@@ -44,6 +44,13 @@ export default function ReportsPage() {
   const trading = useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated: !!auth.wsUrl, onAuthWSFailed: logout });
   const digitContractLabels = getDigitContractLabels(localize);
 
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+  const startSec = Math.floor(startOfDay.getTime() / 1000);
+  const sessionProfit = trading.closedPositions
+    .filter((p) => p.sell_time >= startSec)
+    .reduce((sum, p) => sum + (p.sell_price - p.buy_price), 0);
+
   useEffect(() => {
     if (authState === 'unauthenticated' || authState === 'error') {
       router.replace('/');
@@ -59,7 +66,7 @@ export default function ReportsPage() {
   }
 
   return (
-    <main className="flex flex-col bg-background max-lg:h-dvh max-lg:overflow-y-auto lg:min-h-dvh">
+    <main className="flex flex-col bg-transparent max-lg:h-dvh max-lg:overflow-y-auto lg:min-h-dvh">
       <Header
         authState={authState}
         accounts={accounts}
@@ -69,11 +76,12 @@ export default function ReportsPage() {
         onLogout={logout}
         onSwitchAccount={switchAccount}
         logoSrc={logoSrc}
+        sessionProfit={sessionProfit}
         actions={<ThemeToggle />}
       />
 
-      <div className="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-4 sm:py-6 pb-14">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4">
+      <div className="flex-1 w-full max-w-5xl mx-auto px-3 py-4 sm:px-4 sm:py-6 pb-14">
+        <Link href="/" className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
           <span className="text-base leading-none">←</span>
           <span>
             <Localize i18n_default_text="Back" />
@@ -96,7 +104,7 @@ export default function ReportsPage() {
       </div>
 
       {/* Fixed footer */}
-      <div className="fixed bottom-0 left-0 right-0 py-2 text-center bg-background/80 backdrop-blur-sm">
+      <div className="fixed bottom-0 left-0 right-0 border-t border-border/60 bg-background/70 py-2 text-center backdrop-blur-md">
         <Footer />
       </div>
     </main>

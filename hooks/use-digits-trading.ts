@@ -28,6 +28,8 @@ interface UseDigitsTradingReturn {
   activeSymbol: ActiveSymbol | null;
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
+  /** Recent tick price window for the active symbol (newest last). */
+  prices: number[];
   lastDigit: number | null;
   digitStats: DigitStats;
   tradeType: TradeType;
@@ -168,6 +170,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     activeSymbol,
     selectSymbol,
     currentTick,
+    prices,
     lastDigit,
     digitStats,
     tradeType,

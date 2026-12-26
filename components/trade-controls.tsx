@@ -145,13 +145,13 @@ export function TradeControls({
         onValueChange={value => {
           if (value) onContractModeChange(value as ContractMode);
         }}
-        className="w-full gap-0 rounded-full bg-muted p-1"
+        className="w-full gap-1 rounded-full border border-border/70 bg-muted/60 p-1"
       >
         {modeOptions.map(opt => (
           <ToggleGroupItem
             key={opt.value}
             value={opt.value}
-            className="flex-1 rounded-full text-sm font-medium text-muted-foreground data-[state=on]:bg-background data-[state=on]:text-primary data-[state=on]:font-bold data-[state=on]:shadow-sm hover:text-foreground"
+            className="flex-1 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground data-[state=on]:bg-gradient-to-r data-[state=on]:from-cyan-400 data-[state=on]:to-indigo-500 data-[state=on]:font-bold data-[state=on]:text-slate-950 data-[state=on]:shadow-[0_4px_20px_-6px_rgb(34_211_238/0.6)]"
           >
             {opt.label}
           </ToggleGroupItem>
@@ -196,8 +196,8 @@ export function TradeControls({
         </div>
       </div>
 
-      <div className="rounded-lg border border-border p-2 sm:p-3 bg-muted/20 space-y-1.5 sm:space-y-2">
-        <p className="text-[11px] sm:text-xs text-muted-foreground mb-0 sm:mb-1">
+      <div className="space-y-2 rounded-xl border border-primary/25 bg-primary/5 p-3">
+        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           <Localize i18n_default_text="Prediction" />
         </p>
         <p className="text-xs sm:text-sm font-medium">
@@ -222,7 +222,7 @@ export function TradeControls({
             {isProposalLoading ? (
               <Skeleton className="h-4 w-24" />
             ) : (
-              <span className="text-sm font-bold text-foreground">
+              <span className="text-sm font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
                 {proposal!.payout.toFixed(2)} USD
               </span>
             )}
@@ -239,7 +239,7 @@ export function TradeControls({
         }
       >
         <Button
-          className="w-full h-10 rounded-full px-6 sm:h-11 sm:px-8"
+          className="h-11 w-full rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 text-base font-semibold text-slate-950 shadow-[0_8px_30px_-8px_rgb(34_211_238/0.65)] hover:brightness-110"
           disabled={!isConnected || !proposal || isBuying}
           onClick={onBuy}
         >
@@ -254,7 +254,7 @@ export function TradeControls({
       </div>
 
       {isAuthenticated && (
-        <Button asChild variant="ghost" className="w-full text-sm text-muted-foreground hover:text-foreground">
+        <Button asChild variant="ghost" className="w-full text-sm text-primary/80 hover:text-primary">
           <Link href="/reports">
             <Localize i18n_default_text="View your positions →" />
           </Link>

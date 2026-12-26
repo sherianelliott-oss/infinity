@@ -17,6 +17,7 @@ import { DigitStatsBar } from './digit-stats-bar';
 import { TradeControls } from './trade-controls';
 import { ConfigurableDigitsControls, ConfigurableBuyButton } from './configurable-digits-controls';
 import { TradeTypeChips } from '@/components/custom/trade-type-chips';
+import { RecentTicks } from '@/components/recent-ticks';
 import { SymbolSelector } from '@/components/custom/symbol-selector';
 import { ThemeToggle } from '@/components/custom/theme-toggle';
 import type {
@@ -80,6 +81,10 @@ export interface DigitsViewProps {
   activeSymbol: ActiveSymbol | null;
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
+  /** Recent tick price window for the active symbol (newest last). */
+  prices: number[];
+  /** Realized P/L for today from closed positions (null when signed out). */
+  sessionProfit?: number | null;
   lastDigit: number | null;
   digitStats: DigitStats;
   pipSize: number;
@@ -141,6 +146,8 @@ export function DigitsView({
   activeSymbol,
   selectSymbol,
   currentTick,
+  prices,
+  sessionProfit,
   lastDigit,
   digitStats,
   pipSize,
@@ -256,6 +263,7 @@ export function DigitsView({
         logoSrc={logoSrc}
         appName={appName}
         showAppName={showAppName}
+        sessionProfit={sessionProfit}
         actions={<ThemeToggle />}
       />
     );
@@ -271,6 +279,7 @@ export function DigitsView({
     logoSrc,
     appName,
     showAppName,
+    sessionProfit,
   ]);
 
   if (error) {
@@ -334,7 +343,7 @@ export function DigitsView({
   return (
     <main
       className={`flex flex-col max-lg:h-dvh max-lg:overflow-y-auto lg:overflow-visible ${
-        editMode ? 'bg-muted/50' : 'bg-background'
+        editMode ? 'bg-muted/50' : 'bg-transparent'
       }`}
     >
       {editMode ? (
@@ -428,7 +437,7 @@ export function DigitsView({
                 onValueChange={setTradeType}
               />
 
-              <Card className="shrink-0 border shadow-sm mb-12">
+              <Card className="infinity-card mb-12 shrink-0 rounded-2xl border-border/70 bg-card/80 backdrop-blur">
                 <CardContent className="flex flex-col p-3 pt-3 sm:p-6 sm:pt-4 pb-2 sm:pb-6">
                   {/* Symbol selector + tick display */}
                   <div className="flex flex-col pb-4 pt-1 sm:pb-6 sm:pt-2">
@@ -443,6 +452,15 @@ export function DigitsView({
                         lastDigit={lastDigit}
                         activeSymbol={activeSymbol}
                         pipSize={pipSize}
+                      />
+                    </div>
+                    <div className="mt-2">
+                      <RecentTicks
+                        prices={prices}
+                        pipSize={pipSize}
+                        tradeType={tradeType}
+                        contractMode={contractMode}
+                        selectedDigit={selectedDigit}
                       />
                     </div>
                   </div>
@@ -495,15 +513,15 @@ export function DigitsView({
            controls (trade type chips + trade controls) right — so both paths
            look identical. The `lg:` guard plays the same first-paint role as
            in the no-code grid (useIsMobile initialises to false). */
-        <div className="flex w-full max-w-5xl mx-auto flex-col px-4 py-4 pb-24">
+        <div className="flex w-full max-w-6xl mx-auto flex-col px-4 py-6 pb-24">
           {isLoading ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_440px]">
-              <Skeleton className="h-[420px] w-full rounded-xl" />
-              <Skeleton className="h-[420px] w-full rounded-xl" />
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_440px]">
+              <Skeleton className="h-[420px] w-full rounded-2xl" />
+              <Skeleton className="h-[420px] w-full rounded-2xl" />
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_440px]">
-              <Card data-testid="market-column">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_440px]">
+              <Card data-testid="market-column" className="infinity-card rounded-2xl border-border/70 bg-card/80 backdrop-blur">
                 <CardContent className="flex flex-col gap-4 pt-4">
                   <SymbolSelector
                     symbols={symbols}
@@ -518,6 +536,13 @@ export function DigitsView({
                       pipSize={pipSize}
                     />
                   </div>
+                  <RecentTicks
+                    prices={prices}
+                    pipSize={pipSize}
+                    tradeType={tradeType}
+                    contractMode={contractMode}
+                    selectedDigit={selectedDigit}
+                  />
                   {/* Digit stats — hidden for Even/Odd */}
                   {tradeType !== 'even-odd' && (
                     <DigitStatsBar
@@ -528,7 +553,7 @@ export function DigitsView({
                   )}
                 </CardContent>
               </Card>
-              <Card data-testid="controls-column">
+              <Card data-testid="controls-column" className="infinity-card rounded-2xl border-border/70 bg-card/80 backdrop-blur">
                 <CardContent className="flex flex-col gap-4 pt-4">
                   {/* Rendered inside the controls card, so the edge fade is
                       drawn in the card colour rather than the page background. */}

@@ -1,6 +1,46 @@
 /* Custom CSS for this template */
 /* Add your custom styles here */
 
+/* Infinity AI ambient glow behind the dark dashboard. */
+.dark body {
+  background-image:
+    radial-gradient(60rem 40rem at 12% -12%, rgb(34 211 238 / 0.14), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgb(99 102 241 / 0.16), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Infinity AI card surface: faint top sheen + deep soft shadow. */
+.infinity-card {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 42%);
+  box-shadow:
+    0 20px 50px -28px rgb(2 6 23 / 0.85),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+}
+
+/* Digit frequency ring track. */
+.infinity-ring-track {
+  stroke: rgb(var(--border));
+}
+
+/* Soft pulse for the live tick indicator. */
+@keyframes infinity-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(52 211 153 / 0);
+  }
+}
+.infinity-pulse {
+  animation: infinity-pulse 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .infinity-pulse {
+    animation: none;
+  }
+}
+
 /* No-code build mode: briefly flash the draggable blocks (3× over 1.5s) when the
    layout is unlocked, so it's clear the components can be dragged to reorder. */
 @keyframes nocode-drag-hint {

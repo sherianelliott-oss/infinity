@@ -98,14 +98,16 @@ export function SymbolSelector({
     >
       {/* The direct child is a <div> (not a <span>) so the trigger's
           `[&>span]:line-clamp-1` rule can't collapse the stacked layout. */}
-      <SelectTrigger className={cn('w-full', movement ? 'h-auto py-1.5' : undefined)}>
+      <SelectTrigger className={cn('w-full border-border/70 bg-muted/40 font-semibold', movement ? 'h-auto py-1.5' : undefined)}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left">
           <SelectValue placeholder={localize('Select a symbol')} />
           {movement && (
             <span
               className={cn(
                 'flex items-center gap-1 text-xs font-medium tabular-nums',
-                movement.isUp ? 'text-emerald-600' : 'text-rose-600'
+                movement.isUp
+                  ? 'text-emerald-600 dark:text-emerald-400'
+                  : 'text-rose-600 dark:text-rose-400'
               )}
             >
               {movement.spot} {movement.change} ({movement.changePercent})
