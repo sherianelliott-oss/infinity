@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Footer, FooterBar } from '@/components/custom/footer';
 import { Header } from '@/components/custom/header';
 import { LoginPromptDialog } from '@/components/custom/login-prompt-dialog';
+import { AppNav } from '@/components/custom/app-nav';
 import { PinnedBuyBar } from '@/components/custom/pinned-buy-bar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIsMobile } from '@/hooks/use-is-mobile';
@@ -349,6 +350,10 @@ export function DigitsView({
         </div>
       ) : (
         headerEl
+      )}
+
+      {!editMode && (
+        <AppNav className="mx-auto w-full max-w-5xl shrink-0 px-3 pt-3 sm:px-4" />
       )}
 
       {appConfig ? (

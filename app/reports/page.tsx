@@ -12,6 +12,7 @@ import { Footer } from '@/components/custom/footer';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import Link from 'next/link';
 import { PositionsTable } from '@/components/custom/positions-table';
+import { AppNav } from '@/components/custom/app-nav';
 
 const DIGIT_CONTRACT_TYPES = [
   'DIGITMATCH',
@@ -73,6 +74,7 @@ export default function ReportsPage() {
       />
 
       <div className="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-4 sm:py-6 pb-14">
+        <AppNav className="mb-4" />
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4">
           <span className="text-base leading-none">←</span>
           <span>
