@@ -7,6 +7,7 @@ import { Localize } from '@deriv-com/translations';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Footer, FooterBar } from '@/components/custom/footer';
 import { Header } from '@/components/custom/header';
+import { AppNav } from '@/components/custom/app-nav';
 import { LoginPromptDialog } from '@/components/custom/login-prompt-dialog';
 import { PinnedBuyBar } from '@/components/custom/pinned-buy-bar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,6 +16,7 @@ import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
 import { TradeControls } from './trade-controls';
+import { ConsoleDashboard } from './console-dashboard';
 import { ConfigurableDigitsControls, ConfigurableBuyButton } from './configurable-digits-controls';
 import { TradeTypeChips } from '@/components/custom/trade-type-chips';
 import { SymbolSelector } from '@/components/custom/symbol-selector';
@@ -28,7 +30,7 @@ import type {
   DurationLimits,
   BuyResult,
 } from '@deriv/core';
-import type { ContractMode, TradeType, DigitStats } from '../lib/types';
+import type { ClosedPosition, ContractMode, TradeType, DigitStats } from '../lib/types';
 import { ALL_CONTROL_KEYS } from '../lib/app-config';
 import type { ControlKey, DigitsAppConfig } from '../lib/app-config';
 
@@ -83,6 +85,10 @@ export interface DigitsViewProps {
   lastDigit: number | null;
   digitStats: DigitStats;
   pipSize: number;
+  /** Raw tick history — read by the console dashboard's windowed analyzers. */
+  prices: number[];
+  /** Closed contracts of the account — used for the console's Session P/L. */
+  closedPositions: ClosedPosition[];
 
   // Trade controls
   tradeType: TradeType;
@@ -144,6 +150,8 @@ export function DigitsView({
   lastDigit,
   digitStats,
   pipSize,
+  prices,
+  closedPositions,
   tradeType,
   setTradeType,
   contractMode,
@@ -290,6 +298,47 @@ export function DigitsView({
     );
   }
 
+  // The standard (deployed) dashboard is the Infinity AI console: dark neon
+  // tick panel, digit ring, Gen AI scans and trade console. Edit mode and the
+  // no-code configurable layout keep the standard template below.
+  if (!appConfig && !editMode) {
+    return (
+      <ConsoleDashboard
+        authState={authState}
+        onLogin={onLogin}
+        onSignUp={onSignUp}
+        isConnected={isConnected}
+        symbols={symbols}
+        activeSymbol={activeSymbol}
+        selectSymbol={selectSymbol}
+        currentTick={currentTick}
+        lastDigit={lastDigit}
+        digitStats={digitStats}
+        pipSize={pipSize}
+        prices={prices}
+        tradeType={tradeType}
+        setTradeType={setTradeType}
+        contractMode={contractMode}
+        setContractMode={setContractMode}
+        selectedDigit={selectedDigit}
+        setSelectedDigit={setSelectedDigit}
+        stake={stake}
+        setStake={setStake}
+        duration={duration}
+        setDuration={setDuration}
+        durationLimits={durationLimits}
+        proposal={proposal}
+        isProposalLoading={isProposalLoading}
+        onBuy={buyContract}
+        isBuying={isBuying}
+        buyResult={buyResult}
+        buyError={buyError}
+        clearBuyResult={clearBuyResult}
+        closedPositions={closedPositions}
+      />
+    );
+  }
+
   // The configurable controls — a reorderable column. `keys` narrows the
   // instance to one desktop column; omitted, it renders every block.
   const renderConfigurable = (keys?: ControlKey[], showPositionsLink?: boolean) =>
@@ -348,7 +397,12 @@ export function DigitsView({
           </div>
         </div>
       ) : (
-        headerEl
+        <>
+          {headerEl}
+          {/* Console navigation to Account, Strategies, Journal and Lab. Not
+              sticky: the header above it already owns the sticky slot. */}
+          <AppNav sticky={false} />
+        </>
       )}
 
       {appConfig ? (

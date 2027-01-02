@@ -28,6 +28,8 @@ interface SymbolSelectorProps {
   prices?: number[];
   /** Decimal places for the active symbol (pip size), used to format the spot. */
   pipSize?: number;
+  /** `console` renders the dark neon trigger used on the Infinity AI dashboard. */
+  variant?: 'default' | 'console';
 }
 
 interface SymbolMovement {
@@ -83,7 +85,9 @@ export function SymbolSelector({
   onSymbolChange,
   prices,
   pipSize,
+  variant = 'default',
 }: SymbolSelectorProps) {
+  const isConsole = variant === 'console';
   const { localize } = useAppTranslations();
   const grouped = useMemo(() => groupBySubmarket(symbols), [symbols]);
   const movement = useMemo(
@@ -98,14 +102,27 @@ export function SymbolSelector({
     >
       {/* The direct child is a <div> (not a <span>) so the trigger's
           `[&>span]:line-clamp-1` rule can't collapse the stacked layout. */}
-      <SelectTrigger className={cn('w-full', movement ? 'h-auto py-1.5' : undefined)}>
+      <SelectTrigger
+        className={cn(
+          'w-full',
+          movement && !isConsole && 'h-auto py-1.5',
+          isConsole &&
+            'h-10 rounded-lg border-white/10 bg-black/30 text-[13px] font-semibold text-slate-100 hover:border-[#37e6c4]/50 focus:ring-[#37e6c4]/30 focus:ring-offset-0'
+        )}
+      >
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left">
           <SelectValue placeholder={localize('Select a symbol')} />
           {movement && (
             <span
               className={cn(
                 'flex items-center gap-1 text-xs font-medium tabular-nums',
-                movement.isUp ? 'text-emerald-600' : 'text-rose-600'
+                isConsole
+                  ? movement.isUp
+                    ? 'text-[#37e6c4]'
+                    : 'text-rose-400'
+                  : movement.isUp
+                    ? 'text-emerald-600'
+                    : 'text-rose-600'
               )}
             >
               {movement.spot} {movement.change} ({movement.changePercent})
@@ -114,14 +131,19 @@ export function SymbolSelector({
           )}
         </div>
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent
+        className={cn(
+          isConsole && 'border-fuchsia-400/25 bg-[#140a1c] text-slate-100'
+        )}
+      >
         {Array.from(grouped.entries()).map(([submarket, { displayName, symbols: group }]) => (
           <SelectGroup key={submarket}>
-            <SelectLabel>{displayName}</SelectLabel>
+            <SelectLabel className={cn(isConsole && 'text-fuchsia-200/60')}>{displayName}</SelectLabel>
             {group.map((symbol) => (
               <SelectItem
                 key={symbol.underlying_symbol}
                 value={symbol.underlying_symbol}
+                className={cn(isConsole && 'focus:bg-[#37e6c4]/15 focus:text-white')}
               >
                 {symbol.underlying_symbol_name}
               </SelectItem>

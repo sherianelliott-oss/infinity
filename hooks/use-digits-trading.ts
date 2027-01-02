@@ -29,6 +29,8 @@ interface UseDigitsTradingReturn {
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
   lastDigit: number | null;
+  /** Raw tick history — used by the strategy analyzers to read a shorter window. */
+  prices: number[];
   digitStats: DigitStats;
   tradeType: TradeType;
   setTradeType: (type: TradeType) => void;
@@ -53,6 +55,7 @@ interface UseDigitsTradingReturn {
   clearBuyResult: () => void;
   openPositions: OpenPosition[];
   closedPositions: ClosedPosition[];
+  refreshClosedPositions: () => Promise<void>;
   sellContract: (contractId: number, bidPrice: string) => Promise<void>;
   sellingId: number | null;
   sellError: string | null;
@@ -78,6 +81,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     defaultStake,
     openPositions,
     closedPositions,
+    refreshClosedPositions,
     sellContract,
     sellingId,
     sellError,
@@ -169,6 +173,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     selectSymbol,
     currentTick,
     lastDigit,
+    prices,
     digitStats,
     tradeType,
     setTradeType,
@@ -193,6 +198,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     clearBuyResult,
     openPositions,
     closedPositions,
+    refreshClosedPositions,
     sellContract,
     sellingId,
     sellError,
